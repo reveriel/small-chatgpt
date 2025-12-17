@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT 克隆版</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ChatGPT 克隆版</h1>
+            <p>基于自训练的GPT模型</p>
+        </header>
+        
+        <main>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system">
+                        <div class="message-content">
+                            <p>欢迎使用ChatGPT克隆版！请输入您的问题或提示。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <textarea id="messageInput" placeholder="输入您的消息..." rows="3"></textarea>
+                    <div class="input-controls">
+                        <div class="controls-left">
+                            <div class="control-group">
+                                <label for="temperature">温度:</label>
+                                <input type="range" id="temperature" min="0.1" max="2.0" step="0.1" value="1.0">
+                                <span id="temperatureValue">1.0</span>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label for="maxLength">最大长度:</label>
+                                <input type="number" id="maxLength" min="10" max="500" value="100">
+                            </div>
+                            
+                            <div class="control-group">
+                                <label for="topK">Top-K:</label>
+                                <input type="number" id="topK" min="0" max="100" value="0" placeholder="0=禁用">
+                            </div>
+                            
+                            <div class="control-group">
+                                <label for="topP">Top-P:</label>
+                                <input type="number" id="topP" min="0" max="1" step="0.05" value="0" placeholder="0=禁用">
+                            </div>
+                        </div>
+                        
+                        <div class="controls-right">
+                            <button id="sendButton" class="send-button">发送</button>
+                            <button id="clearButton" class="clear-button">清空对话</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="status-container">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text" id="statusText">检查模型状态...</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
